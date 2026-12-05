@@ -1,0 +1,9 @@
+# expect_error: constraint:stack-needs-stackable-product
+# Lateral files stack at most 2 high.
+spec_version: "0.2.0"
+customer: { name: Test, channel: sms }
+job_type: new
+dimension_source: customer_tape
+installation: delivery
+items:
+  - { family: room, sku: RM-LAT2, width: 36, height: 28, depth: 20, quantity: 1, material: melamine, finish_colour: espresso, door_style: slab, handle: edge_pull, key_lock: keyed, countertop: none, stack_count: 3 }

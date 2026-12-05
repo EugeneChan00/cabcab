@@ -1,0 +1,9 @@
+# expect_error: constraint:glass-not-on-melamine
+# Glass insert doors on melamine.
+spec_version: "0.2.0"
+customer: { name: Test, channel: sms }
+job_type: new
+dimension_source: customer_tape
+installation: delivery
+items:
+  - { family: storage, sku: STO-TALL, width: 30, height: 72, depth: 24, quantity: 1, material: melamine, finish_colour: espresso, door_style: glass_insert, handle: knob, key_lock: none, countertop: none, stack_count: 1 }

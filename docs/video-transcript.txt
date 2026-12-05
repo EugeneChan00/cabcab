@@ -1,0 +1,78 @@
+[0:00] Yeah, exactly. So we're at Hackathon Events right here.
+[0:05] We are friends with Eugene.
+[0:10] We're developing on a couple of ideas where we're locked in on one thing.
+[0:15] The one thing is we want to make a quoting agent that will help business streamline the quoting process.
+[0:20] The problem we're having right now is that we need to find something that's in the room that everybody can interact with and feel out as we're presenting.
+[0:29] So there are two contender ideas when it comes down to this.
+[0:32] Number one is cabinets, because everyone experiences cabinets at some point in their life.
+[0:40] Whether if it's kitchen renovation or washing renovation, they will encounter it.
+[0:44] Number two is glass, because they are accustomed enough that no glass is the same.
+[0:50] And these two objects are top contender because they are sitting in between the workflow of being too complex to quote and being too simple where it can just be bought off the shelf.
+[1:01] This is right in the perfect little spot where it requires some customization and some back and forth process.
+[1:07] The agent can help solve the back and forth process right here.
+[1:13] If we're quoting cabinets, we need to find the catalog, the numbers, the parts, the materials, and things like that.
+[1:20] So, Frenzy, what's your input and ideas here?
+[1:25] Input as in, what can we do to make the streamline more easier?
+[1:34] Let's take a walk. We'll do the cloud afterwards.
+[1:38] So we're going to take a walk in this space right here.
+[1:43] When it comes down to this, just yap to it.
+[1:48] I do this often. We'll send this to Cloud as a video.
+[1:52] If you see something interesting, we can show them the picture.
+[1:57] So Cloud will screenshot it and they'll understand what we're looking at.
+[2:02] For me, as a user, I need to be aware of the cabinet.
+[2:10] Like, what was a problem in my cabinet and whether we need renovation.
+[2:14] So I think if an AI agent can also detect if there's a minor problem here and it's important.
+[2:21] Because if, let's say, I put so many stuff, there is a risk that it will just fall and make lots of mess.
+[2:28] So it's better to fix the problem before it happens.
+[2:32] So that is how I would visualize.
+[2:35] Like, you have to list down that.
+[2:37] And also, like you mentioned, you also have to list down the correct size.
+[2:41] Because we do not want the person to come with a bigger size or smaller size.
+[2:46] And it will consume more time to just get a new one or recut it.
+[2:51] Or even have to pay more just because you get the bigger size.
+[2:55] So we want to make sure that the worker got the correct information.
+[3:03] And the AI will provide all the important information they need to know.
+[3:07] Like even the customization, like whether do I want the same cabinet or maybe do I want something a bit more different.
+[3:14] Like you mentioned the color or maybe I want something more, maybe I need a better door.
+[3:22] So I think those are good considerations.
+[3:25] But I think we have to focus more on the main point of whether or not the cabinet needs to be fixed.
+[3:31] Or not based on the appearance, on the image.
+[3:36] So in terms of the customer flow, the most important point is can this be done, given the dimension.
+[3:42] And then from that point on, you'll walk them through the process of what colors you want, what kind of materials you want.
+[3:49] So here is some cabinets in the room, for example, that we can demonstrate to people.
+[3:57] This is one of the cabinets right here.
+[4:00] We have a couple of handles.
+[4:03] So I think handles is one of the options.
+[4:08] Do you want something?
+[4:11] Oh, sorry.
+[4:13] The keys, key lock option is another.
+[4:16] It's another way possible to do it.
+[4:19] The physical dimension of this, the height of this needs to be fitted.
+[4:23] Going over to the kitchen side, there is also cabinets and tables right here.
+[4:28] For example, if you're working a countertop cabinet, that's what it looks like.
+[4:33] You have dimension and width, height.
+[4:37] And here is another form of cabinet, storage cabinet, that we can also sell as well.
+[4:42] As a company, you have the height, width right here.
+[4:47] And then we can also have stack as an option here as well.
+[4:53] And also, as you can see, some cabinets, they have the key lock.
+[4:59] If we have to fix the cabinet, we have to ensure not to just focus on the handle,
+[5:05] but also ensure that if they have this key lock, we need to ensure that the key is also working too,
+[5:12] so that it can be easily locked and unlocked based on the person's preference.
+[5:19] Tying this back up, in terms of the customer workflow,
+[5:23] we also do need to ask them to send the correct dimension.
+[5:27] There's a couple of APIs or apps possible via iMessage.
+[5:31] For example, iMessage app, you will need to research to see if it is possible to look up MCP tools
+[5:37] or iMessage app to use the iPhone measurement app in capturing the physical dimension of it.
+[5:42] That really helps to remind the customer workflow.
+[5:45] It's an open item, set up as a spike to task an agent to research when you're reading this video.
+[5:50] And then another one you will need to research is you will need to look up all the cabinets showcased right here.
+[5:56] We'll break it down to three types.
+[5:58] Room cabinets, storage cabinets, kitchen cabinets, washroom cabinets,
+[6:02] and then task some agents to look up, number one, local companies that build cabinets,
+[6:10] number two, reverse engineer their cabs to make a catalog item.
+[6:15] And then from their point on, we will build out an app to ship this idea here.
+[6:22] Any other ideas you want to add before we close out our video?
+[6:26] Yeah, I think we already captured all the ideas.
+[6:29] Since this is a hackathon, let's go with the one that we have.
+[6:33] It already covers all the main points that we want to solve.
+[6:37] Yes, human touch showcasing the room. We'll close it at this.

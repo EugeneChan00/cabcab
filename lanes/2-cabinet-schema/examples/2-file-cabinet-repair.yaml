@@ -1,0 +1,18 @@
+# Repair-or-replace from photos: the dark lateral file cabinet in the room.
+# The key turns but the lock does not hold; one drawer slide is worn.
+spec_version: "0.2.0"
+customer:
+  name: Sample Customer B
+  channel: whatsapp
+  postal_code: T2G 1B2
+job_type: repair
+dimension_source: photo_estimate
+installation: not_needed
+compare_to_sku: RM-LAT2
+items: []
+repairs:
+  - { component: lock,    condition: broken, action: replace_part, service_sku: SVC-LOCK,  quantity: 1, photo: "photo-2", note: "Key turns, latch does not engage" }
+  - { component: slide,   condition: worn,   action: replace_part, service_sku: SVC-SLIDE, quantity: 1, photo: "photo-3", note: "Top drawer drops when opened" }
+  - { component: handle,  condition: ok,     action: none }
+  - { component: hinge,   condition: ok,     action: none, note: "Drawers only, no hinges" }
+  - { component: carcass, condition: ok,     action: none }

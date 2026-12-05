@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet Catalog Schema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical reference a judge scans in a minute
+   IDEA a cabinetmaker's shop drawing: elevations with red dimension lines, then the spec sheet
+   PICTURE all nine catalog products in elevation, to scale, min size solid and max size dashed
+   COLOUR espresso field (the room's dark cabinets), maple and white tops, shop-drawing red for dimensions
+   TYPE Archivo (semi-condensed, like stencilled shop labels) + Inter, JetBrains Mono for YAML
+   LAYOUT dark band: finding + figures, drawing full width beneath; then stages, gate table, options, rules, quotes, YAML */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1714,#f1ebe4);--mute:light-dark(#6b625b,#a99f96);
+--rule:light-dark(#e6e0da,#352c27);--panel:light-dark(#f6f3ef,#1e1916);
+--esp:#2b211c;--esp2:#3a2d26;--maple:#e3c690;--maple2:#cfae72;--top:#f7f5f1;--red:#d23a1e;--ok:#2f7d4f;--warn:#b86e00;
+--band-ink:#f4ede4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:85%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:750;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;text-wrap:balance;margin-bottom:8px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+code{overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--esp);color:var(--band-ink)}
+.hero p{color:#d9cdc0;font-size:17px}
+.lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:1px;background:#4a3b33;border:1px solid #4a3b33}
+.figs div{background:var(--esp);padding:12px 14px}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;font-stretch:80%}
+.figs span{font-size:13px;color:#c9bcae}
+.draw{margin-top:28px;overflow-x:auto;border-top:1px solid #4a3b33}
+.draw svg{display:block;width:100%;min-width:760px;height:auto}
+.draw svg text{font:500 13px Archivo,sans-serif;font-stretch:85%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:#c9bcae;margin-top:10px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:6px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel)}
+@media(max-width:900px){nav.scroll{position:static}}
+.sub{color:var(--mute);margin-bottom:24px}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:3px solid var(--esp)}
+:root[data-theme=dark] .stages,:root:not([data-theme=light]) .stages{border-top-color:var(--maple2)}
+.stage{padding:14px 16px 8px 0;border-right:1px solid var(--rule);margin-right:16px}
+.stage:last-child{border-right:0}
+.stage h3{display:flex;gap:8px;align-items:baseline}
+.stage h3 small{font:500 13px Inter;color:var(--mute)}
+.q{margin:12px 0 0;padding:0 0 12px;border-bottom:1px solid var(--rule)}
+.q:last-child{border-bottom:0}
+.q code{font-weight:500;color:var(--red);font-size:13px}
+.q p{margin:2px 0 0;font-size:15px}
+.q small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:1000px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{border-right:0}}
+@media(max-width:600px){.stages{grid-template-columns:minmax(0,1fr)}.lede{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid #0003}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);white-space:nowrap}
+.tag.block{color:var(--red);border-color:currentColor;background:none}
+.tag.owner_review{color:var(--warn);border-color:currentColor;background:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.opt{margin-bottom:18px}
+.opt h3{font-size:16px;margin-bottom:4px}
+.opt h3 code{font-size:13px;color:var(--red);font-weight:500;margin-left:6px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:1100px){.quotes{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:18px;display:flex;flex-direction:column}
+.card h3{margin-bottom:6px}
+.card .head{color:var(--mute);font-size:14px;margin-bottom:10px}
+.card table{font-size:13px}
+.card td:nth-child(2){width:100%}
+.tot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;font-weight:600;font-variant-numeric:tabular-nums}
+.tot span:last-child{font:700 22px Archivo,sans-serif;font-stretch:85%}
+.flags{list-style:none;padding:0;margin:10px 0;font-size:13px}
+.flags li{padding:3px 0 3px 18px;position:relative}
+.flags li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.flags li.gate::before{background:var(--red);border-radius:0}
+.flags li.ok::before{background:var(--ok)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.tabs button,.copy{font:500 14px Inter;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--esp);color:var(--band-ink);border-color:var(--esp)}
+.tabs button:focus-visible,.copy:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.copy{margin-left:auto}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px;margin:0;max-height:560px;overflow:auto;line-height:1.5;tab-size:2}
+.y-c{color:var(--mute)}.y-k{color:var(--red)}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div class="lede">
+      <div>
+        <h1>Nine cabinets, four families, one YAML file the agent quotes from</h1>
+      </div>
+      <div>
+        <p>Every question the quoting agent asks fills one field below. Every field has its allowed values and its price effect. Sizes are checked against build ranges first, so a cabinet that can't be built is caught before the colour talk. All prices are illustrative estimates in CAD.</p>
+      </div>
+    </div>
+    <div class="figs" id="figs" style="margin-top:24px"></div>
+    <div class="draw" aria-label="Elevation drawing of the nine catalog products to scale"><svg id="elev" role="img"></svg></div>
+    <div class="legend"><span><i style="border-color:#f4ede4"></i>Smallest size we build</span><span><i style="border-color:#d23a1e;border-top-style:dashed"></i>Largest size, same product</span><span>Modelled on the cabinets in the hackathon room; drawn to one scale in inches.</span></div>
+  </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+  <a href="#questions">Questions</a><a href="#gate">Size gate</a><a href="#options">Options</a><a href="#rules">Rules</a><a href="#quotes">Example quotes</a><a href="#yaml">The YAML</a><a href="#checked">How it was checked</a>
+</nav>
+<main>
+<section class="band" id="questions"><div class="wrap">
+  <h2>Each question fills one field, asked in this order</h2>
+  <p class="sub">Questions come from <code>x-ask</code> in <code>catalog.schema.yaml</code>. Grey lines say what the agent does when the customer doesn't know.</p>
+  <div class="stages" id="stages"></div>
+</div></section>
+
+<section class="band" id="gate" style="background:var(--panel)"><div class="wrap">
+  <h2>The size gate runs first: can we build this size?</h2>
+  <p class="sub" id="gaterule"></p>
+  <div class="scroll"><table class="stack" id="prod"></table></div>
+</div></section>
+
+<section class="band" id="options"><div class="wrap">
+  <h2>Options and what each one costs</h2>
+  <p class="sub">Percent effects apply to the sized cabinet price. Values marked with a SKU print as their own quote line, as lane 3's quote does.</p>
+  <div class="two" id="opts"></div>
+</div></section>
+
+<section class="band" id="rules" style="background:var(--panel)"><div class="wrap">
+  <h2>Rules between options stop impossible combinations</h2>
+  <p class="sub"><span class="tag block">block</span> means the agent asks the customer to change an answer. <span class="tag owner_review">owner review</span> means the quote waits for the owner.</p>
+  <div class="scroll"><table class="stack" id="cons"></table></div>
+  <h3 style="margin-top:28px">Repair or replace, from a photo</h3>
+  <p id="repair"></p>
+</div></section>
+
+<section class="band" id="quotes"><div class="wrap">
+  <h2>Three customer specs pass every check and price out</h2>
+  <p class="sub">Totals below are computed by <code>validate.py</code> from the catalog. Sample customers.</p>
+  <div class="quotes" id="ex"></div>
+  <h3 style="margin-top:32px">Five bad specs are rejected, each for the reason it should be</h3>
+  <div class="scroll"><table class="stack" id="inv"></table></div>
+</div></section>
+
+<section class="band" id="yaml" style="background:var(--panel)"><div class="wrap">
+  <h2>The YAML</h2>
+  <p class="sub">The files in <code>lanes/2-cabinet-schema/</code>, exactly as committed.</p>
+  <div class="tabs" role="tablist" id="tabs"><button class="copy" id="copy" type="button">Copy</button></div>
+  <pre id="code" tabindex="0"></pre>
+</div></section>
+
+<section class="band" id="checked"><div class="wrap two">
+  <div>
+    <h2>How it was checked</h2>
+    <p>Command: <code>uv run --with pyyaml --with jsonschema python validate.py</code></p>
+    <p>It parses every YAML file and checks the schema itself is valid JSON Schema 2020-12. It validates <code>catalog.yaml</code> and each example against the schema. Then it checks the catalog's internals: four families, unique SKUs, ranges that land on their steps, defaults inside the allowed values. It confirms that every spec field has a question. It runs each spec through the size gate, the allowed options and every rule, and prices it.</p>
+    <p>Lane 3's own example spec was also run through the same check: it passes, and its total matches lane 3's quote to the cent.</p>
+    <h3 style="margin-top:20px">Not verified</h3>
+    <p>Prices are estimates, not sourced from any shop. Inches are assumed. The product ranges are plausible shop practice, not measured from the room's cabinets: the stills are blurred.</p>
+  </div>
+  <div><pre id="vout"></pre></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">Lane 2, cabinet schema. Hackathon sample catalog for a mock company; every customer and price is illustrative.</div></footer>
+<script>
+{
+const D=/*DATA*/null;
+const C=D.catalog;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Number(n).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+const FAM={kitchen:"Kitchen",washroom:"Washroom",storage:"Storage",room:"Room"};
+const FIN={espresso:"#2b211c",light_maple:"#e3c690",white:"#f3f1ec",grey:"#8c8f91",natural_oak:"#c89a5b"};
+
+$("figs").innerHTML=[[C.families.length,"families"],[C.products.length,"base products"],[Object.keys(C.options).length,"options"],[C.constraints.length,"rules between options"],[D.questions.length,"questions mapped to fields"],[D.examples.length+"/"+D.examples.length,"example specs pass"]]
+ .map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+/* elevation drawing */
+const elev=$("elev");
+const WALL=new Set(["KIT-W30","WSH-MED"]);
+const DRAWERS=new Set(["KIT-DB3","RM-LAT2","RM-DRB"]);
+function drawElev(){
+  const W=Math.max(elev.clientWidth,760),H=Math.round(W*0.34);
+  elev.setAttribute("viewBox",`0 0 ${W} ${H}`);elev.setAttribute("height",H);
+  const ps=C.products,gap=10,mL=16,mR=16,mT=30,mB=58;
+  const span=ps.reduce((a,p)=>a+p.dimensions.width.max,0)+gap*(ps.length-1);
+  const s=Math.min((W-mL-mR)/span,(H-mT-mB)/100);
+  const floor=H-mB;let x=mL+((W-mL-mR)-span*s)/2,out="";
+  let famStart=null,famPrev=null,famX=[];
+  ps.forEach((p,i)=>{
+    const d=p.dimensions,w=d.width.min*s,h=d.height.min*s,wM=d.width.max*s,hM=d.height.max*s;
+    const base=WALL.has(p.sku)?floor-54*s:floor;
+    const fin=FIN[p.defaults.finish_colour]||"#888",dark=p.defaults.finish_colour==="espresso";
+    const top=p.defaults.countertop&&p.defaults.countertop!=="none";
+    if(p.family!==famPrev){if(famPrev)famX.push([famPrev,famStart,x-gap*s]);famStart=x;famPrev=p.family}
+    out+=`<rect x="${x}" y="${base-hM}" width="${wM}" height="${hM}" fill="none" stroke="#d23a1e" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+    out+=`<rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="${fin}" stroke="${dark?"#5a4840":"#00000055"}" stroke-width="1"/>`;
+    out+=`<rect x="${x}" y="${base-h}" width="${w}" height="${Math.max(2,h*.04)}" fill="#ffffff" opacity=".18"/>`;
+    const n=p.fronts,hc=dark?"#c9ccd0":"#55595e";
+    if(n){
+      if(DRAWERS.has(p.sku)){for(let k=0;k<n;k++){const fy=base-h+(k*h/n);out+=`<rect x="${x+2}" y="${fy+2}" width="${w-4}" height="${h/n-4}" fill="none" stroke="${dark?"#4b3a32":"#0000002a"}"/><rect x="${x+w*.3}" y="${fy+h/n*.28}" width="${w*.4}" height="2.4" rx="1.2" fill="${hc}"/>`}}
+      else{const fw=w/n;for(let k=0;k<n;k++){const fx=x+k*fw;out+=`<rect x="${fx+2}" y="${base-h+2}" width="${fw-4}" height="${h-4}" fill="none" stroke="${dark?"#4b3a32":"#0000002a"}"/>`;const hx=n>1?(k===0?fx+fw-7:fx+5):fx+fw-7;out+=`<rect x="${hx}" y="${base-h+(WALL.has(p.sku)?h*.62:h*.12)}" width="2.4" height="${Math.min(h*.25,22)}" rx="1.2" fill="${hc}"/>`}}
+    }
+    if(p.lockable)out+=`<circle cx="${x+w/2}" cy="${base-h+7}" r="2.6" fill="#d9b25a"/>`;
+    if(top)out+=`<rect x="${x-1.5}" y="${base-h-4}" width="${w+3}" height="4" fill="#f7f5f1"/>`;
+    if(p.stackable)out+=`<rect x="${x}" y="${base-2*h-1}" width="${w}" height="${h}" fill="none" stroke="#f4ede4" stroke-opacity=".45" stroke-dasharray="2 3"/>`;
+    out+=`<text x="${x}" y="${floor+18}" fill="#f4ede4">${esc(p.sku)}</text><text x="${x}" y="${floor+34}" fill="#bfb1a3">${d.width.min}–${d.width.max} in</text>`;
+    x+=wM+gap*s;
+  });
+  famX.push([famPrev,famStart,x-gap*s]);
+  out+=`<line x1="0" x2="${W}" y1="${floor}" y2="${floor}" stroke="#6b5a50"/>`;
+  famX.forEach(([f,a,b])=>{out+=`<line x1="${a}" x2="${b}" y1="${mT-14}" y2="${mT-14}" stroke="#6b5a50"/><text x="${a}" y="${mT-20}" fill="#e3c690">${esc(FAM[f])}</text>`});
+  const tall=C.products.find(p=>p.sku==="STO-TALL");
+  if(tall){/* red dimension line on the tallest product */
+    let xx=mL+((W-mL-mR)-span*s)/2;for(const p of C.products){if(p===tall)break;xx+=p.dimensions.width.max*s+gap*s}
+    const dx=xx+tall.dimensions.width.max*s+5,y1=floor-tall.dimensions.height.max*s,y2=floor-tall.dimensions.height.min*s;
+    out+=`<line x1="${dx}" x2="${dx}" y1="${y1}" y2="${floor}" stroke="#d23a1e"/><line x1="${dx-4}" x2="${dx+4}" y1="${y1}" y2="${y1}" stroke="#d23a1e"/><line x1="${dx-4}" x2="${dx+4}" y1="${y2}" y2="${y2}" stroke="#d23a1e"/><text x="${dx+4}" y="${(y1+y2)/2+4}" fill="#ff8f78">72–96</text>`;
+  }
+  elev.innerHTML=out;
+}
+const ro=new ResizeObserver(drawElev);ro.observe(elev.parentElement);
+
+/* questions by stage */
+const ST=[["intake","Intake"],["gate","Size gate"],["product","Product"],["options","Options"],["delivery","Delivery"]];
+$("stages").innerHTML=ST.map(([k,t],i)=>{
+  const qs=D.questions.filter(q=>q.stage===k&&!(q.group==="repair"&&q.field==="condition"&&false)).sort((a,b)=>a.order-b.order);
+  return `<div class="stage"><h3>${esc(t)}<small>step ${i+1}</small></h3>${qs.map(q=>`<div class="q"><code>${esc(q.group==="item"||q.group==="spec"?q.field:q.group+"."+q.field)}</code><p>${esc(q.ask)}</p>${q.unknown?`<small>${esc(q.unknown)}</small>`:""}</div>`).join("")}</div>`}).join("");
+
+/* gate table */
+const F=C.feasibility;
+$("gaterule").textContent=`A size between steps is built at the next size down with a filler strip of up to ${F.max_filler} in. A size outside every range goes to the owner as a custom job. Sizes are in inches; a fixed dimension shows one number.`;
+const rng=r=>r.increment?`${r.min}–${r.max} <span style="color:var(--mute)">by ${r.increment}</span>`:`${r.min}`;
+$("prod").innerHTML=`<thead><tr><th>SKU</th><th>Product</th><th>Family</th><th class="n">Width</th><th class="n">Height</th><th class="n">Depth</th><th>Lock</th><th>Stack</th><th class="n">From</th></tr></thead><tbody>`+
+ C.products.map(p=>`<tr><td class="nw"><b>${esc(p.sku)}</b></td><td>${esc(p.name)}<div style="color:var(--mute);font-size:13px">${esc(p.modelled_on||"")}</div></td><td>${esc(FAM[p.family])}</td><td class="n">${rng(p.dimensions.width)}</td><td class="n">${rng(p.dimensions.height)}</td><td class="n">${rng(p.dimensions.depth)}</td><td>${p.lockable?"yes":"no"}</td><td>${p.stackable?"up to "+p.max_stack:"no"}</td><td class="n">${money(p.base_price)}</td></tr>`).join("")+"</tbody>";
+
+/* options */
+const eff=pr=>{const a=pr.amount;return{percent:a===0?"included":(a>0?"+":"")+a+"%",flat:a?"+"+money(a)+" each":"included",per_front:a?"+"+money(a)+" per front":"included",per_linear_ft:a?money(a)+" per ft":"included",per_order:a?money(a)+" per order":"included",per_stack_joint:money(a)+" per joint"}[pr.type]};
+$("opts").innerHTML=Object.entries(C.options).map(([id,o])=>`<div class="opt"><h3>${esc(o.name)}<code>${esc(id)}</code></h3><table><tbody>${
+ o.values?o.values.map(v=>`<tr><td>${v.id in FIN?`<span class="sw" style="background:${FIN[v.id]}"></span>`:""}${esc(v.label)}${v.owner_review?` <span class="tag owner_review">owner review</span>`:""}</td><td class="nw" style="color:var(--mute);font-size:13px">${v.sku?esc(v.sku):""}</td><td class="n">${esc(eff(v.price))}</td></tr>`).join("")
+ :`<tr><td>${o.integer.min} to ${o.integer.max} units high, product permitting</td><td class="nw" style="color:var(--mute);font-size:13px">${esc(o.sku||"")}</td><td class="n">${esc(eff(o.price))}</td></tr>`}</tbody></table></div>`).join("");
+
+/* constraints */
+const cond=c=>{const k=Object.keys(c).filter(x=>x!=="field")[0];const v=c[k];const op={equals:"=",in:"is",not_in:"is not",gte:"≥",lte:"≤",lte_ref:"≤"}[k];return `<code>${esc(c.field)}</code> ${op} ${esc(Array.isArray(v)?v.join(" or "):v)}`};
+$("cons").innerHTML=`<thead><tr><th>Rule</th><th>When</th><th>Then</th><th>Effect</th><th>What the agent says</th></tr></thead><tbody>`+
+ C.constraints.map(c=>`<tr><td class="nw"><b>${esc(c.id)}</b></td><td>${c.if.map(cond).join(" and ")}</td><td>${c.then?c.then.map(cond).join(" and "):"always"}</td><td><span class="tag ${esc(c.severity)}">${esc(c.severity.replace("_"," "))}</span></td><td>${esc(c.message)}</td></tr>`).join("")+"</tbody>";
+const RP=C.repair_policy;
+$("repair").innerHTML=`The agent checks ${RP.always_check.map(esc).join(", ")} on every photo, including whether the key lock turns and holds. It recommends replacing the whole cabinet when ${RP.replace_if.map(esc).join(", or when ")} (${RP.replace_threshold_percent}%). Repair quotes add a call-out, <code>${esc(RP.call_out_sku)}</code>. ${esc(RP.owner_review)}`;
+
+/* example quotes */
+$("ex").innerHTML=D.examples.map(e=>{
+  const flags=[...e.notes.map(n=>`<li class="${n.includes("gate:")?"gate":"ok"}">${esc(n.replace(/^item \d+ \(([^)]+)\): gate: /,"$1: "))}</li>`),...e.reviews.map(r=>`<li>${esc(r)}</li>`)];
+  return `<div class="card"><h3>${esc(e.file.replace("examples/","").replace(".yaml",""))}</h3><div class="head">${esc(e.head.join(" "))}</div>
+  <div class="scroll"><table><thead><tr><th>SKU</th><th>Item</th><th class="n">Qty</th><th class="n">Total</th></tr></thead><tbody>${e.lines.map(l=>`<tr><td class="nw">${esc(l.sku)}</td><td>${esc(l.description)}</td><td class="n">${esc(l.qty)}</td><td class="n">${money(l.total)}</td></tr>`).join("")}
+  <tr><td></td><td>GST ${esc(C.tax.percent)}%</td><td></td><td class="n">${money(e.totals.tax)}</td></tr></tbody></table></div>
+  <ul class="flags">${flags.join("")}</ul><div class="tot"><span>Total CAD</span><span>${money(e.totals.total)}</span></div></div>`}).join("");
+$("inv").innerHTML=`<thead><tr><th>File</th><th>What is wrong</th><th>Rejected by</th></tr></thead><tbody>`+D.invalid.map(i=>`<tr><td class="nw"><code>${esc(i.file.replace("examples/invalid/",""))}</code></td><td>${esc(i.why)}</td><td><span class="tag block">${esc(i.expect)}</span></td></tr>`).join("")+"</tbody>";
+
+/* yaml viewer */
+const names=Object.keys(D.files);let cur=names[0];
+const hl=t=>esc(t).split("\n").map(l=>{const m=l.match(/^(\s*)(#.*)$/);if(m)return m[1]+`<span class="y-c">${m[2]}</span>`;return l.replace(/^(\s*-?\s*)([A-Za-z_$][\w$-]*)(:)/,'$1<span class="y-k">$2</span>$3').replace(/(\s)(#\s.*)$/,'$1<span class="y-c">$2</span>')}).join("\n");
+const show=n=>{cur=n;$("code").innerHTML=hl(D.files[n]);document.querySelectorAll("#tabs [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.f===n))};
+$("tabs").insertAdjacentHTML("afterbegin",names.map(n=>`<button type="button" role="tab" data-f="${esc(n)}">${esc(n.replace("examples/",""))}</button>`).join(""));
+$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("[role=tab]");if(b)show(b.dataset.f)});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(D.files[cur]);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy",1600)});
+show(cur);
+$("vout").textContent=D.validation;
+for(const t of document.querySelectorAll("table.stack")){const hs=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=hs[i]||"")}
+}
+</script>
+</body>
+</html>

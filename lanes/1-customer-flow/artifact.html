@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet Quote Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design document for the team and judges
+   IDEA a cabinetmaker's shop drawing: fine rules, a title block, one pencil-orange mark on what matters
+   PICTURE the swimlane flow (customer, agent, owner) with the dimension gate marked in orange
+   COLOUR white ground, charcoal ink from the dark cabinets, maple from the light cabinets, safety orange accent
+   TYPE Barlow Semi Condensed for titles and drawing labels, Barlow for text
+   LAYOUT title and conclusion across the top, diagram full width beneath, decisions in columns, spike below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--ink:light-dark(#1c1b18,#ece8e1);--mute:light-dark(#5d5a53,#a9a399);--rule:light-dark(#d9d4ca,#3a3730);--maple:light-dark(#f3e6cc,#3a3122);--agent:light-dark(#ffffff,#1d1c18);--char:light-dark(#2b2a27,#2b2a27);--owner:light-dark(#ecebe8,#24231f);--acc:light-dark(#d9480f,#ff7a3d);--node:light-dark(#ffffff,#1d1c18);--panel:light-dark(#f7f5f0,#1b1a16)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:20px}
+.lede{font-size:18px;margin:12px 0 0}
+.block{border:1px solid var(--rule);font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.block div{padding:6px 10px;border-bottom:1px solid var(--rule)}
+.block div:nth-child(odd){color:var(--mute);border-right:1px solid var(--rule)}
+.block div:nth-last-child(-n+2){border-bottom:0}
+.diag{overflow-x:auto;margin-top:22px;border:1px solid var(--rule)}
+.diag svg{display:block;width:100%;min-width:980px;height:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:none}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin-top:12px}
+.key span::before{content:"";display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--ink)}
+.key .k1::before{background:var(--maple)}
+.key .k2::before{background:var(--agent)}
+.key .k3::before{background:var(--owner)}
+.key .k4::before{border-color:var(--acc);background:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px}
+.dp{border-top:1px solid var(--rule);padding:12px 0}
+.dp b{font-family:"Barlow Semi Condensed",sans-serif;font-size:18px;display:block}
+.dp.gate b{color:var(--acc)}
+.dp p{font-size:15px;margin:4px 0 0}
+.spike{background:var(--panel);border-top:1px solid var(--rule)}
+.verdict{font-size:19px;max-width:none;border-left:3px solid var(--acc);padding-left:14px;margin:6px 0 22px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--bg)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-family:"Barlow Semi Condensed",sans-serif;font-size:15px;border-bottom:1.5px solid var(--ink)}
+td:first-child{font-weight:600}
+.lab{font-size:12px;color:var(--mute);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
+ul,ol{padding-left:20px;margin:0 0 12px}
+li{margin:4px 0}
+.src{font-size:14px;color:var(--mute)}
+.src li{overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:400}}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.4}
+svg .lp{fill:none;stroke:var(--mute);stroke-width:1.4;stroke-dasharray:5 4}
+svg .nd{fill:var(--node);stroke:var(--ink);stroke-width:1.4}
+svg .dm{fill:var(--node);stroke:var(--ink);stroke-width:1.6}
+svg .gt{fill:var(--acc);stroke:var(--acc)}
+svg text{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-size:13px;fill:var(--ink)}
+svg .t{text-anchor:middle;font-weight:500}
+svg .tw{text-anchor:middle;font-weight:700;fill:#fff}
+svg .el{font-size:12px;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .ll{font-size:15px;font-weight:700;text-anchor:middle}
+svg .arw{fill:var(--ink)}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+<div class="head">
+<div>
+<h1>The quoting agent checks size first, then walks the options</h1>
+<p class="lede">From first message to accepted quote: the agent answers on any channel, refuses to talk colour until the dimensions pass the feasibility gate, and hands the owner every call that costs money if it is wrong.</p>
+</div>
+<div class="block" aria-label="Drawing details">
+<div>Project</div><div>Cabinet quoting agent, powered by Keiki</div>
+<div>Lane</div><div>1, customer flow</div>
+<div>Actors</div><div>Customer, agent, owner</div>
+<div>Families</div><div>Kitchen, washroom, storage, room</div>
+<div>Fields</div><div>Lane 2 spec schema, catalog v0.2.0, inches</div>
+</div>
+</div>
+
+<figure>
+<div class="diag">
+<svg viewBox="0 0 1250 550" role="img" aria-label="Swimlane flow: the customer messages on any channel; the agent asks whether the cabinet is new or existing; existing cabinets go through photo intake and a repair-or-replace decision; every new or replacement job passes the dimension feasibility gate before the option walkthrough; the owner approves custom, repair and high-value quotes; the agent sends the quote and handles accept, change and no-reply.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arw"/></marker>
+</defs>
+<rect x="0" y="20" width="1250" height="130" fill="var(--maple)"/>
+<rect x="0" y="150" width="1250" height="260" fill="var(--agent)"/>
+<rect x="0" y="410" width="1250" height="130" fill="var(--owner)"/>
+<line x1="0" y1="150" x2="1250" y2="150" stroke="var(--rule)"/>
+<line x1="0" y1="410" x2="1250" y2="410" stroke="var(--rule)"/>
+<line x1="78" y1="20" x2="78" y2="540" stroke="var(--rule)"/>
+<text class="ll" transform="translate(44 85) rotate(-90)">Customer</text>
+<text class="ll" transform="translate(44 280) rotate(-90)">Agent</text>
+<text class="ll" transform="translate(44 475) rotate(-90)">Owner</text>
+
+<!-- connectors -->
+<path class="ln" d="M160 109V199" marker-end="url(#ah)"/>
+<path class="ln" d="M222 225H242" marker-end="url(#ah)"/>
+<path class="ln" d="M356 225H522" marker-end="url(#ah)"/>
+<text class="el" x="440" y="217" text-anchor="middle">new</text>
+<path class="ln" d="M300 265V309" marker-end="url(#ah)"/>
+<text class="el" x="308" y="292">existing</text>
+<path class="ln" d="M362 335H382" marker-end="url(#ah)"/>
+<path class="ln" d="M440 295V245H550" marker-end="url(#ah)"/>
+<text class="el" x="448" y="272">replace</text>
+<path class="ln" d="M440 375V449" marker-end="url(#ah)"/>
+<text class="el" x="448" y="400">repair, unsure</text>
+<text class="el" x="448" y="428">or unsafe</text>
+<path class="ln" d="M580 109V183" marker-end="url(#ah)"/>
+<text class="el" x="588" y="140">W × H × D</text>
+<path class="ln" d="M636 225H656" marker-end="url(#ah)"/>
+<text class="el" x="647" y="210" text-anchor="middle">fits</text>
+<path class="ln" d="M580 265V449" marker-end="url(#ah)"/>
+<text class="el" x="588" y="398">outside range</text>
+<path class="ln" d="M720 111V199" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path class="ln" d="M720 251V309" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path class="ln" d="M782 225H802" marker-end="url(#ah)"/>
+<path class="ln" d="M916 225H936" marker-end="url(#ah)"/>
+<text class="el" x="926" y="210" text-anchor="middle">no</text>
+<path class="ln" d="M860 265V449" marker-end="url(#ah)"/>
+<text class="el" x="868" y="300">yes</text>
+<path class="ln" d="M440 499V520H860V501" marker-end="url(#ah)"/>
+<text class="el" x="660" y="514">repair quote</text>
+<path class="ln" d="M922 475H960V251" marker-end="url(#ah)"/>
+<text class="el" x="968" y="440">approved</text>
+<path class="ln" d="M1000 201V111" marker-end="url(#ah)"/>
+<path class="ln" d="M1062 85H1140V183" marker-end="url(#ah)"/>
+<path class="ln" d="M1140 265V309" marker-end="url(#ah)"/>
+<text class="el" x="1148" y="292">no reply</text>
+<path class="ln" d="M1196 225H1226V475H1197" marker-end="url(#ah)"/>
+<text class="el" transform="translate(1238 300) rotate(90)" text-anchor="middle">accept</text>
+<path class="lp" d="M1084 225H1074V170H600V197" marker-end="url(#ah)"/>
+<text class="el" x="840" y="164" text-anchor="middle">change: re-check size, new version</text>
+
+<!-- customer lane -->
+<rect class="nd" x="98" y="61" width="124" height="48" rx="3"/>
+<text class="t" x="160" y="81">Messages on</text><text class="t" x="160" y="97">any channel</text>
+<rect class="nd" x="518" y="61" width="124" height="48" rx="3"/>
+<text class="t" x="580" y="81">Sends sizes: tape</text><text class="t" x="580" y="97">or Measure app</text>
+<rect class="nd" x="658" y="61" width="124" height="48" rx="3"/>
+<text class="t" x="720" y="81">Picks material,</text><text class="t" x="720" y="97">colour, door, pull</text>
+<rect class="nd" x="938" y="61" width="124" height="48" rx="3"/>
+<text class="t" x="1000" y="81">Gets the quote</text><text class="t" x="1000" y="97">on same channel</text>
+
+<!-- agent lane -->
+<rect class="nd" x="98" y="201" width="124" height="48" rx="3"/>
+<text class="t" x="160" y="221">Answers in seconds,</text><text class="t" x="160" y="237">names the business</text>
+<polygon class="dm" points="300,185 356,225 300,265 244,225"/>
+<text class="t" x="300" y="221">New or</text><text class="t" x="300" y="237">existing?</text>
+<rect class="nd" x="238" y="311" width="124" height="48" rx="3"/>
+<text class="t" x="300" y="331">Asks for 3 photos;</text><text class="t" x="300" y="347">lock, sag, water</text>
+<polygon class="dm" points="440,295 496,335 440,375 384,335"/>
+<text class="t" x="440" y="331">Repair or</text><text class="t" x="440" y="347">replace?</text>
+<polygon class="gt" points="580,185 636,225 580,265 524,225"/>
+<text class="tw" x="580" y="221">Can it be</text><text class="tw" x="580" y="237">done?</text>
+<rect class="nd" x="658" y="201" width="124" height="48" rx="3"/>
+<text class="t" x="720" y="221">Walks options,</text><text class="t" x="720" y="237">one at a time</text>
+<rect class="nd" x="658" y="311" width="124" height="48" rx="3" stroke-dasharray="4 3"/>
+<text class="t" x="720" y="331">Don't know? Default,</text><text class="t" x="720" y="347">picture, assumed</text>
+<polygon class="dm" points="860,185 916,225 860,265 804,225"/>
+<text class="t" x="860" y="221">Owner</text><text class="t" x="860" y="237">approval?</text>
+<rect class="nd" x="938" y="201" width="124" height="48" rx="3"/>
+<text class="t" x="1000" y="221">Sends quote with</text><text class="t" x="1000" y="237">assumptions listed</text>
+<polygon class="dm" points="1140,185 1196,225 1140,265 1084,225"/>
+<text class="t" x="1140" y="221">Customer</text><text class="t" x="1140" y="237">reply?</text>
+<rect class="nd" x="1078" y="311" width="124" height="48" rx="3"/>
+<text class="t" x="1140" y="331">Nudges day 2 and</text><text class="t" x="1140" y="347">day 7, then stops</text>
+
+<!-- owner lane -->
+<rect class="nd" x="378" y="451" width="124" height="48" rx="3"/>
+<text class="t" x="440" y="471">Confirms repair,</text><text class="t" x="440" y="487">urgent if unsafe</text>
+<rect class="nd" x="518" y="451" width="124" height="48" rx="3"/>
+<text class="t" x="580" y="471">Special quote</text><text class="t" x="580" y="487">or polite decline</text>
+<rect class="nd" x="798" y="451" width="124" height="48" rx="3"/>
+<text class="t" x="860" y="471">Approves, edits</text><text class="t" x="860" y="487">or takes over</text>
+<rect class="nd" x="1085" y="451" width="110" height="48" rx="3"/>
+<text class="t" x="1140" y="471">Measures on</text><text class="t" x="1140" y="487">site, then cuts</text>
+</svg>
+</div>
+<figcaption>Every new or replacement job passes the orange dimension gate before any option is discussed; existing cabinets reach it through photo intake. The owner sits on every path where a wrong call costs money. Scroll sideways on a phone.</figcaption>
+<div class="key"><span class="k1">Customer does</span><span class="k2">Agent does</span><span class="k3">Owner does</span><span class="k4">Feasibility gate</span></div>
+</figure>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Seven decisions carry the flow</h2>
+<div class="cols">
+<div class="dp"><b>D1 New or existing?</b><p>New goes straight to sizing. Existing, or unsure, goes to photo intake. The photo decides when the customer can't.</p></div>
+<div class="dp"><b>D2 Repair or replace?</b><p>The agent lists what it sees per part (carcass, fronts, hinges or slides, handles, top, key lock) and asks what a photo can't show: does the key turn, does it sag when loaded. Replace if the carcass is cracked or swollen, or repair would pass 50% of a new cabinet. It proposes; the owner confirms every call. Unsafe means unload it now and flag the owner.</p></div>
+<div class="dp gate"><b>D3 Can it be done at this size?</b><p>Width, height and depth, in inches, checked against each product's range and increment. Off-increment builds the next size down with a filler strip up to 3 in; too wide becomes a run or a stack; outside every range goes to the owner.</p></div>
+<div class="dp"><b>D4 Option conflict?</b><p>If a choice breaks a catalog rule (a lock on a door that can't take one), the agent says why and offers the nearest allowed choice.</p></div>
+<div class="dp"><b>D5 Enough to quote?</b><p>Cosmetic gaps take the field's default and are listed in the spec's unknowns for the owner. Missing dimensions never do: the customer gets an estimate range and an offer to measure.</p></div>
+<div class="dp"><b>D6 Owner approval?</b><p>Proposed: auto-send only standard sizes, no repair call, no assumed dimensions, under a set total. Custom sizes, repairs, discounts and large totals wait for the owner.</p></div>
+<div class="dp"><b>D7 Customer reply?</b><p>Quotes are valid 30 days. Accept books the site measure; the owner confirms sizes before cutting. Change re-runs the gate and issues v2. No reply gets two nudges, then stops. Decline logs one reason.</p></div>
+</div>
+<p class="note">Every question fills a field in lane 2's spec schema; the step-to-field table and proposed extra fields are in <code>lanes/1-customer-flow/flow.md</code>. Timings and approval thresholds are proposals for the owner to set.</p>
+</div>
+</section>
+
+<section class="band spike">
+<div class="wrap">
+<h2>Spike: can a phone measure the cabinet?</h2>
+<p class="verdict">Yes for the feasibility gate, no for cutting. A phone gives a good first number, roughly within a couple of centimetres on a cabinet-sized object in good light; no phone method we found is documented at the millimetre tolerance a shop cuts to. Nothing sends a measurement straight to the agent: the customer sends a screenshot, photo, typed number or file, and the agent reads it back for confirmation.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Method</th><th>Device</th><th>Accuracy</th><th>How it reaches the agent</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Tape + photo of tape</td><td>Any phone</td><td>Millimetres if read right <span class="lab">common knowledge</span></td><td>Photo and typed numbers in chat</td><td>Baseline; always works</td></tr>
+<tr><td>Bluetooth laser measure</td><td>Laser tool + vendor app</td><td>±1.5 mm <span class="lab">vendor [9]</span></td><td>Screenshot; export is a paid feature</td><td>Most accurate; few homeowners own one</td></tr>
+<tr><td>iPhone Measure app</td><td>iPhone; LiDAR Pro models better</td><td>No Apple figure, "approximate" [1]; close on a 6 ft span, about ½ in off on small objects <span class="lab">informal tests [2][3]</span></td><td>Screenshot only; no API or export</td><td>Good enough for the gate</td></tr>
+<tr><td>LiDAR scan apps (Polycam etc.)</td><td>LiDAR iPhone or iPad</td><td>Varies by app; best of five had about 50 mm RMSE; worse past about 5 m <span class="lab">peer-reviewed [4][5]</span></td><td>Exported file or share link</td><td>For whole kitchens, not one cabinet</td></tr>
+<tr><td>Our own RoomPlan app</td><td>LiDAR device, native app</td><td>No published figure <span class="lab">unverified [6][7]</span>; detects storage, sink, stove, fridge</td><td>CapturedRoom JSON or USDZ upload</td><td>Best structured route; beyond the hackathon</td></tr>
+<tr><td>Android AR measure</td><td>ARCore phone</td><td>Google withdrew its Measure app in 2021 amid accuracy complaints [10]</td><td>Screenshot</td><td>Weak; use a tape</td></tr>
+<tr><td>Web page AR (WebXR)</td><td>Android Chrome only</td><td><span class="lab">unverified</span></td><td>Page posts to backend</td><td>Not possible on iPhone: no WebXR in iOS Safari [11]</td></tr>
+<tr><td>iMessage app extension</td><td>iPhone, our extension</td><td><span class="lab">unverified</span></td><td>Message payload</td><td>Camera allowed [12]; no evidence ARKit runs inside Messages</td></tr>
+<tr><td>Messages for Business form</td><td>iPhone; registered business</td><td>Not a measurement</td><td>Structured form reply [13][14]</td><td>Good for typed numbers in labelled fields</td></tr>
+<tr><td>Photo + reference object, vision model</td><td>Any phone</td><td><span class="lab">unverified</span>; models still struggle with metric size [15][16]</td><td>Photo in chat</td><td>Plausibility check only</td></tr>
+<tr><td>MCP measuring tool</td><td>n/a</td><td>n/a</td><td>n/a</td><td>None found [17]</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="two">
+<div>
+<h3>Possible today</h3>
+<ul>
+<li>Customer sends a Measure-app screenshot or a photo of the tape; the agent extracts and reads back mm and inches.</li>
+<li>LiDAR iPhones detect a cabinet face as a rectangle and give width × height in one go; treat it as approximate.</li>
+<li>Room scans exported from scan apps, for kitchen runs.</li>
+<li>A Messages for Business form with labelled width, height, depth fields.</li>
+</ul>
+<h3>Not possible today</h3>
+<ul>
+<li>An agent reading the Measure app directly: no API.</li>
+<li>AR measuring in an iPhone web page.</li>
+<li>An existing MCP tool that measures from a phone.</li>
+<li>Trusting one ordinary photo for cutting sizes.</li>
+</ul>
+</div>
+<div>
+<h3>Recommendation for the demo</h3>
+<ol>
+<li>Ask for width, height and depth in chat, with a one-line how-to: tape is best, the Measure app is fine for a first quote.</li>
+<li>Accept typed numbers, a Measure screenshot or a tape photo; read them back for confirmation.</li>
+<li>Use one photo of the space to sanity-check the numbers, never to replace them.</li>
+<li>Record how it was measured (dimension_source) and mark phone or photo sizes "subject to site measure": the catalog's tolerance is 1/8 in, far finer than any phone. The owner measures on site before cutting. This is the step that prevents recuts.</li>
+<li>Later: a RoomPlan app or Messages for Business form for structured capture.</li>
+</ol>
+<p class="note">Not verified by us: any figure on our own phones. A ten-minute test in the room (Measure app vs tape on the dark file cabinet, five readings each) would give the pitch its own number.</p>
+</div>
+</div>
+
+<h3>Sources</h3>
+<ol class="src">
+<li><a href="https://support.apple.com/en-asia/102468">Apple Support: Use the Measure app</a></li>
+<li><a href="https://www.slashgear.com/1884872/how-accurate-iphone-measuring-app/">SlashGear: How accurate is the iPhone's measuring app?</a></li>
+<li><a href="https://www.digitaltrends.com/tablets/how-to-use-the-measure-app-in-ios-12/">Digital Trends: Measure app in iOS 12</a></li>
+<li><a href="https://isprs-archives.copernicus.org/articles/XLIX-M-1-2026/1/2026/">ISPRS Archives 2026: iPhone LiDAR scanning apps compared</a></li>
+<li><a href="https://isprs-archives.copernicus.org/articles/XLVIII-2-W8-2024/431/2024/isprs-archives-XLVIII-2-W8-2024-431-2024.pdf">ISPRS Archives 2024: iPhone LiDAR accuracy and range</a></li>
+<li><a href="https://machinelearning.apple.com/research/roomplan">Apple ML Research: RoomPlan</a></li>
+<li><a href="https://developer.apple.com/augmented-reality/roomplan">Apple Developer: Introducing RoomPlan</a></li>
+<li><a href="https://developer.apple.com/documentation/roomplan/capturedroom">Apple Developer: CapturedRoom</a></li>
+<li><a href="https://bosch-professional.com/sa/en/products/glm-50-c-0601072C00">Bosch GLM 50 C</a> and <a href="https://bosch-professional.com//measureon/measureon-servicedescription">MeasureOn service description</a></li>
+<li><a href="https://9to5google.com/2021/06/08/google-measure-ar-app-sunset/">9to5Google: Google Measure sunset</a></li>
+<li><a href="https://bugs.webkit.org/show_bug.cgi?id=208988">WebKit WebXR metabug</a></li>
+<li><a href="https://developer.apple.com/documentation/messages/msmessagesappviewcontroller">Apple Developer: MSMessagesAppViewController</a></li>
+<li><a href="https://register.apple.com/resources/messages/msp-rest-api/type-interactive">Apple Messages for Business: interactive types</a></li>
+<li><a href="https://register.apple.com/resources/messages/msp-api-tutorial/list-time-pickers">Apple Messages for Business: list and time pickers</a></li>
+<li><a href="https://arxiv.org/html/2408.11748v4">Depth and height perception in large VLMs (CVPRW 2025)</a></li>
+<li><a href="https://arxiv.org/pdf/2606.24335">Ill-Posed by Design: Metric VQA benchmark</a></li>
+<li>Web search for an ARKit or LiDAR MCP server, 5 Dec 2026: no result.</li>
+</ol>
+</div>
+</section>
+</body>
+</html>

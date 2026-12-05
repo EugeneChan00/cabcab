@@ -1,0 +1,9 @@
+# expect_error: schema
+# Spec item without a depth fails the JSON Schema.
+spec_version: "0.2.0"
+customer: { name: Test, channel: sms }
+job_type: new
+dimension_source: customer_tape
+installation: delivery
+items:
+  - { family: kitchen, sku: KIT-B1D, width: 30, height: 34.5, quantity: 1, material: melamine, finish_colour: espresso, door_style: slab, handle: knob, key_lock: none, countertop: none, stack_count: 1 }

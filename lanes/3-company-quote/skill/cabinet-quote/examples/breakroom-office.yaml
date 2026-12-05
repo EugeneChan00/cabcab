@@ -1,0 +1,81 @@
+# Sample filled-in spec (lane 2 shape, $defs/spec). Fictional customer.
+# A co-working space wants a break-room base run with a laminate top, plus
+# lockable storage for the office, matching the cabinets in the hackathon room.
+spec_version: "0.2.0"
+customer:
+  name: "Sample Customer (Demo Co-working)"
+  channel: imessage
+  contact: "office@customer.example"
+  postal_code: "V6B 0A1"
+job_type: new
+dimension_source: customer_tape
+installation: delivery_install
+notes: "Break-room base run (79.5 in wall) and lockable office storage, matching the light and dark cabinets already in the space."
+items:
+  - family: kitchen
+    sku: KIT-B1D
+    width: 30
+    height: 34.5
+    depth: 24
+    quantity: 2
+    material: melamine
+    finish_colour: light_maple
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: none
+    countertop: white_laminate
+    stack_count: 1
+  - family: kitchen
+    sku: KIT-DB3
+    width: 19.5
+    height: 34.5
+    depth: 24
+    quantity: 1
+    material: melamine
+    finish_colour: light_maple
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: none
+    countertop: white_laminate
+    stack_count: 1
+    line_note: "end of run, next to the fridge"
+  - family: room
+    sku: RM-LAT2
+    width: 36
+    height: 28
+    depth: 20
+    quantity: 1
+    material: melamine
+    finish_colour: espresso
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: keyed_alike
+    countertop: none
+    stack_count: 1
+  - family: storage
+    sku: STO-TALL
+    width: 30
+    height: 84
+    depth: 24
+    quantity: 1
+    material: melamine
+    finish_colour: espresso
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: keyed_alike
+    countertop: none
+    stack_count: 1
+  - family: storage
+    sku: STO-STK
+    width: 30
+    height: 30
+    depth: 16
+    quantity: 1
+    material: melamine
+    finish_colour: espresso
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: keyed_alike
+    countertop: none
+    stack_count: 2
+unknowns: []

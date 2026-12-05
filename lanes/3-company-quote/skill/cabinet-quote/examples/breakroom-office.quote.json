@@ -1,0 +1,174 @@
+{
+  "quote_id": "Q-2026-0142",
+  "date": "2026-12-05",
+  "status": "ready",
+  "issues": [],
+  "lines": [
+    {
+      "line": 1,
+      "sku": "KIT-B1D",
+      "description": "Kitchen base cabinet, slab doors",
+      "detail": [
+        "30 W x 34.5 H x 24 D in",
+        "Melamine on particleboard",
+        "Light maple (as in the kitchen)",
+        "Slab (flat, as in the room)",
+        "Brushed steel bar pull (as in the room)"
+      ],
+      "quantity": 2,
+      "unit": "ea",
+      "unit_price": 498.0,
+      "total": 996.0,
+      "pst": false
+    },
+    {
+      "line": 2,
+      "sku": "CT-WLAM",
+      "description": "White laminate top",
+      "detail": [
+        "cut to 30 in x 2 for KIT-B1D"
+      ],
+      "quantity": 5.0,
+      "unit": "lin ft",
+      "unit_price": 28.0,
+      "total": 140.0,
+      "pst": false
+    },
+    {
+      "line": 3,
+      "sku": "KIT-DB3",
+      "description": "Kitchen drawer base, 3 drawers",
+      "detail": [
+        "18 W x 34.5 H x 24 D in",
+        "Melamine on particleboard",
+        "Light maple (as in the kitchen)",
+        "Slab (flat, as in the room)",
+        "Brushed steel bar pull (as in the room)",
+        "1.5 in filler strip to close the 19.5 in opening",
+        "end of run, next to the fridge"
+      ],
+      "quantity": 1,
+      "unit": "ea",
+      "unit_price": 516.0,
+      "total": 516.0,
+      "pst": false
+    },
+    {
+      "line": 4,
+      "sku": "CT-WLAM",
+      "description": "White laminate top",
+      "detail": [
+        "cut to 19.5 in x 1 for KIT-DB3"
+      ],
+      "quantity": 1.63,
+      "unit": "lin ft",
+      "unit_price": 28.0,
+      "total": 45.64,
+      "pst": false
+    },
+    {
+      "line": 5,
+      "sku": "RM-LAT2",
+      "description": "Lateral file cabinet, 2 drawers",
+      "detail": [
+        "36 W x 28 H x 20 D in",
+        "Melamine on particleboard",
+        "Dark espresso (as in the storage room)",
+        "Slab (flat, as in the room)",
+        "Brushed steel bar pull (as in the room)",
+        "Cam lock, one key for all cabinets in the order"
+      ],
+      "quantity": 1,
+      "unit": "ea",
+      "unit_price": 860.0,
+      "total": 860.0,
+      "pst": true
+    },
+    {
+      "line": 6,
+      "sku": "STO-TALL",
+      "description": "Tall storage cabinet, 2 doors, adjustable shelves",
+      "detail": [
+        "30 W x 84 H x 24 D in",
+        "Melamine on particleboard",
+        "Dark espresso (as in the storage room)",
+        "Slab (flat, as in the room)",
+        "Brushed steel bar pull (as in the room)",
+        "Cam lock, one key for all cabinets in the order"
+      ],
+      "quantity": 1,
+      "unit": "ea",
+      "unit_price": 1115.0,
+      "total": 1115.0,
+      "pst": false
+    },
+    {
+      "line": 7,
+      "sku": "STO-STK",
+      "description": "Stackable storage unit, 1 door",
+      "detail": [
+        "30 W x 30 H x 16 D in",
+        "Melamine on particleboard",
+        "Dark espresso (as in the storage room)",
+        "Slab (flat, as in the room)",
+        "Brushed steel bar pull (as in the room)",
+        "Cam lock, one key for all cabinets in the order",
+        "1 x stacked 2 high"
+      ],
+      "quantity": 2,
+      "unit": "ea",
+      "unit_price": 400.0,
+      "total": 800.0,
+      "pst": true
+    },
+    {
+      "line": 8,
+      "sku": "HW-STACK",
+      "description": "Stacking kit (connectors and anti-tip bracket)",
+      "detail": [
+        "for STO-STK"
+      ],
+      "quantity": 1,
+      "unit": "ea",
+      "unit_price": 40.0,
+      "total": 40.0,
+      "pst": true
+    },
+    {
+      "line": 9,
+      "sku": "SVC-INST",
+      "description": "Delivery and installation",
+      "detail": [
+        "level, fasten to wall and adjust doors; includes delivery"
+      ],
+      "quantity": 7,
+      "unit": "cabinet",
+      "unit_price": 120.0,
+      "total": 840.0,
+      "pst_amount": 360.0
+    }
+  ],
+  "totals": {
+    "subtotal": 5352.64,
+    "taxes": [
+      {
+        "name": "GST",
+        "rate": 0.05,
+        "base": 5352.64,
+        "amount": 267.63
+      },
+      {
+        "name": "PST",
+        "rate": 0.07,
+        "base": 2060.0,
+        "amount": 144.2
+      }
+    ],
+    "total": 5764.47,
+    "deposit": 2882.24,
+    "progress": 2305.79,
+    "holdback": 576.44
+  },
+  "currency": "CAD",
+  "prices_are": "estimated"
+}

@@ -1,0 +1,52 @@
+# New kitchen base run plus a washroom vanity. Measured with a phone AR app.
+# One width (31.5 in) falls between sizes: the gate builds 30 in plus a 1.5 in filler.
+spec_version: "0.2.0"
+customer:
+  name: Sample Customer A
+  channel: imessage
+  contact: "(sample contact)"
+  postal_code: T2P 0A1
+job_type: new
+dimension_source: phone_ar
+installation: delivery_install
+items:
+  - family: kitchen
+    sku: KIT-B1D
+    width: 33
+    height: 34.5
+    depth: 24
+    quantity: 2
+    material: thermofoil
+    finish_colour: light_maple
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: none
+    countertop: white_laminate
+    stack_count: 1
+  - family: kitchen
+    sku: KIT-DB3
+    width: 31.5
+    height: 34.5
+    depth: 24
+    quantity: 1
+    material: thermofoil
+    finish_colour: light_maple
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: none
+    countertop: white_laminate
+    stack_count: 1
+  - family: washroom
+    sku: WSH-VAN
+    width: 36
+    height: 33
+    depth: 21
+    quantity: 1
+    material: thermofoil
+    finish_colour: white
+    door_style: shaker
+    handle: bar_pull_black
+    key_lock: none
+    countertop: white_quartz
+    stack_count: 1
+unknowns: []

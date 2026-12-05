@@ -1,0 +1,38 @@
+# The mock company the agent quotes for. FICTIONAL: name, address, phone,
+# email and GST number are invented. 555-01xx numbers and the .example domain
+# are reserved for fiction and never reach a real business.
+
+name: Larchline Cabinet Co.
+tagline: Custom cabinetry, measured and built in Vancouver
+fictional: true
+address: "000 Sample Street, Vancouver, BC (fictional)"
+service_area: "Metro Vancouver"
+phone: "604-555-0142"
+email: "quotes@larchline.example"
+gst_number: "00000 0000 RT0001 · PST-0000-0000 (sample)"
+agent_name: Larchline quoting agent (powered by Keiki)
+
+# British Columbia: GST 5% on everything; PST 7% only on goods that stay goods.
+# Cabinets we supply AND install become part of the building (real property): we are the
+# contractor, we pay PST on our materials, and the customer is NOT charged PST on them.
+# Freestanding pieces, supply-only orders (pickup / delivery) and repairs are charged PST.
+# Source: BC PST for real property contractors (gov.bc.ca) and Bulletin PST 501. Confirm with an accountant.
+taxes:
+  - { name: GST, rate: 0.05, base: all }
+  - { name: PST, rate: 0.07, base: pst }
+affixed_when_installed: [KIT-B1D, KIT-DB3, KIT-W30, WSH-VAN, WSH-MED, STO-TALL, RM-DRB]
+
+payment:              # modelled on Casa Flores's published terms (see research.md)
+  deposit_percent: 50     # due on acceptance; production is booked on receipt
+  progress_percent: 40    # due on delivery / installation
+  holdback_percent: 10    # due on completion and walk-through
+
+terms:
+  - "Sizes are confirmed by a site measure (or the customer's signed measurements) before production. If the site measure changes a size, we re-quote before building."
+  - "Deposit of {deposit_percent}% books production. {progress_percent}% is due on delivery or installation and the {holdback_percent}% holdback on completion."
+  - "Lead time: {lead_standard} weeks from deposit for standard finishes, {lead_custom} weeks for custom colours. Install takes less than a day for a single cabinet and 1 to 3 days for a run."
+  - "Once production starts the order cannot be cancelled; changes after that are quoted as extras."
+  - "Prices include the hardware and options listed. Countertops are cut to the measured run. Removal of old cabinets, plumbing, electrical and wall repair are not included unless listed."
+  - "Warranty: two years on materials and workmanship from delivery; lifetime on hinges and drawer slides. Keep indoor relative humidity at 40 to 50%. Water damage, heat damage and normal wear are not covered."
+  - "Locks: keyed-alike locks ship with 2 keys per order; individual locks with 2 keys each. Replacement keys are quoted on request."
+  - "This quote is valid for {valid_days} days from the date shown. Prices are in Canadian dollars. PST is charged only on lines marked PST: cabinets we supply and install into the building are taxed at our cost, not yours."

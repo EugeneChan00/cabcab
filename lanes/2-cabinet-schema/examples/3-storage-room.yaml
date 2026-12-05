@@ -1,0 +1,40 @@
+# Storage room: four stackable units, two high, one key for all; plus a tall cabinet.
+# The tall cabinet is 90 in: constraint tall-needs-install requires delivery_install,
+# which this spec has, so the quote is not held.
+spec_version: "0.2.0"
+customer:
+  name: Sample Customer C
+  channel: email
+  contact: "(sample contact)"
+job_type: replace
+dimension_source: customer_tape
+installation: delivery_install
+items:
+  - family: storage
+    sku: STO-STK
+    width: 30
+    height: 30
+    depth: 20
+    quantity: 2          # two stacks ...
+    material: melamine
+    finish_colour: espresso
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: keyed_alike
+    countertop: none
+    stack_count: 2       # ... of two units each = 4 cabinets
+  - family: storage
+    sku: STO-TALL
+    width: 30
+    height: 90
+    depth: 24
+    quantity: 1
+    material: melamine
+    finish_colour: espresso
+    door_style: slab
+    handle: bar_pull_steel
+    key_lock: keyed_alike
+    countertop: none
+    stack_count: 1
+unknowns: [door_style]
+notes: "Customer said 'whatever matches the old ones' for door style; slab used."
