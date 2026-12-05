@@ -5,7 +5,8 @@ cabinets in the room. Sources are in brackets. Lane inputs are placeholders
 until each lane's `DONE.md` exists. Nothing from a lane is used before it is read.
 
 ## 1. Title
-- Working name + one-liner: "A quoting agent that specs the job and sends the quote for you."
+- Company: **Foundry Cabinets** (fictional mock company, decided by the team; lane 3's quote still says Larchline Cabinet Co.).
+- One-liner: "A quoting agent that specs the job and sends the quote for you."
 - Demo product: custom cabinets. Powered by Keiki (named as in the notes, no further claims). [notes, BRIEF]
 
 ## 2. The problem
@@ -57,7 +58,7 @@ until each lane's `DONE.md` exists. Nothing from a lane is used before it is rea
 - Lane artifact links; assumptions (city, prices estimated vs sourced); open questions.
 
 ## Questions for the team
-1. Product name for the title slide?
+1. ~~Product name for the title slide?~~ Foundry Cabinets.
 2. Time limit for the pitch, and is the demo live or recorded?
 3. Keep the photo repair-or-replace slide as its own slide, or fold it into the flow?
 4. Do we have any numbers on owner hours spent quoting, or do we keep the problem slide qualitative?
