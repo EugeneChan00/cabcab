@@ -1,0 +1,9 @@
+# expect_error: constraint:knob-one-hole
+# Knobs asked for, but the fronts would be drilled with two holes for a pull.
+spec_version: "0.3.0"
+customer: { name: Test, channel: sms }
+job_type: new
+dimension_source: customer_tape
+installation: delivery
+items:
+  - { family: storage, sku: STO-STK, width: 24, height: 24, depth: 16, quantity: 1, material: melamine, finish_colour: white, door_style: slab, handle: knob, handle_size: cc_128mm, key_lock: none, countertop: none, stack_count: 1 }

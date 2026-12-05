@@ -491,8 +491,9 @@ $defs:
       handle_size:
         $ref: "#/$defs/id"
         description: >
-          Optional; omitted means the product default. Centre-to-centre spacing of the two
-          handle screw holes, which is where the shop drills.
+          Optional. Centre-to-centre spacing of the two handle screw holes, which is where the
+          shop drills. Omitted: single_hole for a knob, no_holes for push_to_open, otherwise
+          the product default.
         x-stage: options
         x-order: 5
         x-ask: "How long should the handles be? We drill the two screw holes 96, 128, 160, 192 or 256 mm apart. If you're reusing your own handles, measure from the centre of one screw to the centre of the other."

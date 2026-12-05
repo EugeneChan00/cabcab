@@ -118,7 +118,7 @@ pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;paddi
   </div>
 </header>
 <nav class="scroll" aria-label="Sections">
-  <a href="#questions">Questions</a><a href="#gate">Size gate</a><a href="#options">Options</a><a href="#rules">Rules</a><a href="#quotes">Example quotes</a><a href="#yaml">The YAML</a><a href="#checked">How it was checked</a>
+  <a href="#questions">Questions</a><a href="#gate">Size gate</a><a href="#options">Options</a><a href="#materials">Materials</a><a href="#drilling">Drilling</a><a href="#rules">Rules</a><a href="#quotes">Example quotes</a><a href="#yaml">The YAML</a><a href="#checked">How it was checked</a>
 </nav>
 <main>
 <section class="band" id="questions"><div class="wrap">
@@ -139,6 +139,22 @@ pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;paddi
   <div class="two" id="opts"></div>
 </div></section>
 
+<section class="band" id="materials" style="background:var(--panel)"><div class="wrap">
+  <h2>What each material choice is made of</h2>
+  <p class="sub">The customer picks one <code>material</code>; it sets the box, the fronts and the edges. Thicknesses are typical shop practice, assumed, not sourced.</p>
+  <div class="scroll"><table class="stack" id="mats"></table></div>
+</div></section>
+
+<section class="band" id="drilling"><div class="wrap">
+  <h2>Drilling: hole sizes, and where the holes go on each front</h2>
+  <p class="sub">The customer never sees these numbers. Their answers to <code>handle</code>, <code>handle_size</code>, <code>handle_position</code> and <code>key_lock</code> choose which holes the shop drills, and the checker rejects a pull too long for its front. Sizes are typical for 35 mm concealed hinges and the 32 mm system; confirm against the chosen hardware's spec sheet.</p>
+  <div class="scroll" style="margin-bottom:28px"><svg id="drill" viewBox="0 0 760 420" style="display:block;width:100%;max-width:980px;min-width:560px;height:auto" role="img" aria-label="A base cabinet door and a locking drawer front, showing hinge cups, handle holes and lock bore with their distances in millimetres"></svg></div>
+  <div class="two">
+    <div><h3 style="margin-bottom:6px">Hole sizes</h3><table id="holes"></table></div>
+    <div><h3 style="margin-bottom:6px">Where handles go</h3><table class="stack" id="place"></table></div>
+  </div>
+</div></section>
+
 <section class="band" id="rules" style="background:var(--panel)"><div class="wrap">
   <h2>Rules between options stop impossible combinations</h2>
   <p class="sub"><span class="tag block">block</span> means the agent asks the customer to change an answer. <span class="tag owner_review">owner review</span> means the quote waits for the owner.</p>
@@ -151,7 +167,7 @@ pre{background:var(--panel);border:1px solid var(--rule);border-radius:8px;paddi
   <h2>Three customer specs pass every check and price out</h2>
   <p class="sub">Totals below are computed by <code>validate.py</code> from the catalog. Sample customers.</p>
   <div class="quotes" id="ex"></div>
-  <h3 style="margin-top:32px">Five bad specs are rejected, each for the reason it should be</h3>
+  <h3 style="margin-top:32px">Seven bad specs are rejected, each for the reason it should be</h3>
   <div class="scroll"><table class="stack" id="inv"></table></div>
 </div></section>
 
@@ -252,6 +268,57 @@ $("opts").innerHTML=Object.entries(C.options).map(([id,o])=>`<div class="opt"><h
  o.values?o.values.map(v=>`<tr><td>${v.id in FIN?`<span class="sw" style="background:${FIN[v.id]}"></span>`:""}${esc(v.label)}${v.owner_review?` <span class="tag owner_review">owner review</span>`:""}</td><td class="nw" style="color:var(--mute);font-size:13px">${v.sku?esc(v.sku):""}</td><td class="n">${esc(eff(v.price))}</td></tr>`).join("")
  :`<tr><td>${o.integer.min} to ${o.integer.max} units high, product permitting</td><td class="nw" style="color:var(--mute);font-size:13px">${esc(o.sku||"")}</td><td class="n">${esc(eff(o.price))}</td></tr>`}</tbody></table></div>`).join("");
 
+/* materials */
+const MV=C.options.material.values;
+$("mats").innerHTML=`<thead><tr><th>Choice</th><th>Box</th><th>Fronts</th><th>Edges</th><th>Back</th><th>Moisture</th><th class="n">Price</th></tr></thead><tbody>`+
+ MV.map(v=>{const d=v.details||{};return `<tr><td><b>${esc(v.label)}</b><div style="color:var(--mute);font-size:13px"><code>${esc(v.id)}</code></div></td><td>${esc(d.box||"")}</td><td>${esc(d.fronts||"")}</td><td>${esc(d.edge||"")}</td><td>${esc(d.back||"")}</td><td>${d.moisture_resistant?"resists":"keep dry"}</td><td class="n">${esc(eff(v.price))}</td></tr>`}).join("")+"</tbody>";
+
+/* drilling */
+const DR=C.drilling,HC=DR.hinge_cup;
+$("holes").innerHTML=`<thead><tr><th>Hole</th><th class="n">Size</th><th>Where</th></tr></thead><tbody>`+[
+ ["Hinge cup",`${HC.diameter} mm, ${HC.depth} deep`,`${HC.edge_gap} mm from the hinge edge; centres ${HC.from_top_and_bottom} mm from top and bottom. Hinges per door: ${HC.hinges_per_door.map(h=>h.hinges+(h.max_height_in<999?" up to "+h.max_height_in+" in tall":" above that"))
+   .join(", ")}.`],
+ ["Handle",`${DR.handle_hole.diameter} mm through`,`Two per pull, 96 to 256 mm apart (handle_size). At least ${DR.handle_edge_margin} mm clear at each end.`],
+ ["Knob",`${DR.knob_hole.diameter} mm through`,"One per front."],
+ ["Cam lock",`${DR.lock_bore.diameter} mm`,`Top front only, centred, ${DR.lock_bore.from_top_edge} mm below the top edge.`],
+ ["Shelf pins",`${DR.shelf_pins.diameter} mm, ${DR.shelf_pins.depth} deep`,`Every ${DR.shelf_pins.spacing} mm up the inside of both sides, ${DR.shelf_pins.setback_front} mm from front and back.`]
+].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")+"</tbody>";
+$("place").innerHTML=`<thead><tr><th>handle_position</th><th>Doors</th><th>Drawers</th></tr></thead><tbody>`+Object.entries(DR.placement).map(([k,v])=>`<tr><td class="nw"><code>${esc(k)}</code></td><td>${esc(v.door)}</td><td>${esc(v.drawer)}</td></tr>`).join("")+"</tbody>";
+{
+ const k=.4,R="#d23a1e",dx=60,dy=50,dw=400*k,dh=720*k;
+ const dim=(x1,y1,x2,y2,t,tx,ty,anc="middle")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${R}" stroke-width="1"/><line x1="${x1-(y1===y2?0:4)}" y1="${y1-(y1===y2?4:0)}" x2="${x1+(y1===y2?0:4)}" y2="${y1+(y1===y2?4:0)}" stroke="${R}"/><line x1="${x2-(y1===y2?0:4)}" y1="${y2-(y1===y2?4:0)}" x2="${x2+(y1===y2?0:4)}" y2="${y2+(y1===y2?4:0)}" stroke="${R}"/><text x="${tx}" y="${ty}" text-anchor="${anc}" fill="${R}">${t}</text>`;
+ let o=`<style>#drill text{font:500 14px Archivo,sans-serif;font-stretch:85%}</style>`;
+ o+=`<text x="${dx}" y="${dy-18}" fill="currentColor" style="font-weight:700">Base cabinet door, standard position</text>`;
+ o+=`<rect x="${dx}" y="${dy}" width="${dw}" height="${dh}" fill="#e3c690" stroke="#9b7c45"/>`;
+ const cx=dx+(HC.edge_gap+HC.diameter/2)*k,hy1=dy+HC.from_top_and_bottom*k,hy2=dy+dh-HC.from_top_and_bottom*k;
+ [hy1,hy2].forEach(y=>{o+=`<circle cx="${cx}" cy="${y}" r="${HC.diameter/2*k}" fill="#fff" stroke="#6b5a3a"/>`});
+ o+=dim(dx-14,dy,dx-14,hy1,HC.from_top_and_bottom,dx-20,(dy+hy1)/2+5,"end");
+ o+=dim(dx-14,hy2,dx-14,dy+dh,HC.from_top_and_bottom,dx-20,(hy2+dy+dh)/2+5,"end");
+ o+=`<text x="${cx+14}" y="${hy1+5}" fill="#1d1714">${HC.diameter} mm hinge cup</text><text x="${cx+14}" y="${hy2+5}" fill="#1d1714">${HC.diameter} mm hinge cup</text>`;
+ const px=dx+dw-51*k,py1=dy+64*k,py2=py1+128*k;
+ o+=`<rect x="${px-3}" y="${py1-10}" width="6" height="${py2-py1+20}" rx="3" fill="#55595e" opacity=".35"/>`;
+ [py1,py2].forEach(y=>{o+=`<circle cx="${px}" cy="${y}" r="2.6" fill="#1d1714"/>`});
+ o+=dim(dx+dw+14,dy,dx+dw+14,py1,"64",dx+dw+22,(dy+py1)/2+5,"start");
+ o+=dim(dx+dw+14,py1,dx+dw+14,py2,"128 between holes",dx+dw+22,(py1+py2)/2+5,"start");
+ o+=dim(px,dy+dh+16,dx+dw,dy+dh+16,"51",px+(dx+dw-px)/2,dy+dh+34);
+ o+=`<text x="${dx}" y="${dy+dh+56}" fill="currentColor">Hinge edge left, opening edge right.</text>`;
+ const fx=420,fy=dy,fw=600*k,fh=250*k,cc=160*k,mx=fx+fw/2;
+ const ly=fy+DR.lock_bore.from_top_edge*k,hy=fy+DR.top_rail_from_top_with_lock*k;
+ o+=`<text x="${fx}" y="${fy-18}" fill="currentColor" style="font-weight:700">Locking drawer front, top_rail</text>`;
+ o+=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#2b211c" stroke="#5a4840"/>`;
+ o+=`<circle cx="${mx}" cy="${ly}" r="${DR.lock_bore.diameter/2*k}" fill="#d9b25a"/>`;
+ o+=`<rect x="${mx-cc/2-12}" y="${hy-3}" width="${cc+24}" height="6" rx="3" fill="#c9ccd0" opacity=".45"/>`;
+ [mx-cc/2,mx+cc/2].forEach(x=>{o+=`<circle cx="${x}" cy="${hy}" r="2.6" fill="#f4ede4"/>`});
+ o+=dim(fx+fw+14,fy,fx+fw+14,ly,DR.lock_bore.from_top_edge,fx+fw+22,(fy+ly)/2+5,"start");
+ o+=dim(fx+fw+46,fy,fx+fw+46,hy,DR.top_rail_from_top_with_lock,fx+fw+54,(fy+hy)/2+9,"start");
+ o+=dim(mx-cc/2,fy+fh+16,mx+cc/2,fy+fh+16,"160 between holes",mx,fy+fh+34);
+ const t=(y,s,c="currentColor")=>`<text x="${fx}" y="${y}" fill="${c}">${s}</text>`;
+ o+=t(fy+fh+70,`${DR.lock_bore.diameter} mm lock bore, centred, above the pull.`,R)+t(fy+fh+92,`${DR.handle_hole.diameter} mm through-holes for the pull.`,R);
+ o+=t(fy+fh+124,`As on the room's file cabinet. Fronts without a`)+t(fy+fh+144,`lock: hole line ${DR.top_rail_from_top} mm below the top.`);
+ o+=t(fy+fh+176,`Both fronts drawn to one scale; distances in mm.`);
+ $("drill").innerHTML=o;
+}
+
 /* constraints */
 const cond=c=>{const k=Object.keys(c).filter(x=>x!=="field")[0];const v=c[k];const op={equals:"=",in:"is",not_in:"is not",gte:"≥",lte:"≤",lte_ref:"≤"}[k];return `<code>${esc(c.field)}</code> ${op} ${esc(Array.isArray(v)?v.join(" or "):v)}`};
 $("cons").innerHTML=`<thead><tr><th>Rule</th><th>When</th><th>Then</th><th>Effect</th><th>What the agent says</th></tr></thead><tbody>`+
@@ -265,7 +332,7 @@ $("ex").innerHTML=D.examples.map(e=>{
   return `<div class="card"><h3>${esc(e.file.replace("examples/","").replace(".yaml",""))}</h3><div class="head">${esc(e.head.join(" "))}</div>
   <div class="scroll"><table><thead><tr><th>SKU</th><th>Item</th><th class="n">Qty</th><th class="n">Total</th></tr></thead><tbody>${e.lines.map(l=>`<tr><td class="nw">${esc(l.sku)}</td><td>${esc(l.description)}</td><td class="n">${esc(l.qty)}</td><td class="n">${money(l.total)}</td></tr>`).join("")}
   <tr><td></td><td>GST ${esc(C.tax.percent)}%</td><td></td><td class="n">${money(e.totals.tax)}</td></tr></tbody></table></div>
-  <ul class="flags">${flags.join("")}</ul><div class="tot"><span>Total CAD</span><span>${money(e.totals.total)}</span></div></div>`}).join("");
+  <ul class="flags">${flags.join("")}</ul>${e.lines.some(l=>l.drilling&&l.drilling.length)?`<details style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600;font-size:14px;min-height:32px">Drilling plan</summary>${e.lines.filter(l=>l.drilling&&l.drilling.length).map(l=>`<p style="margin:8px 0 2px;font-size:13px"><b>${esc(l.sku)}</b> ${l.material?esc(l.material.box):""}</p><ul style="margin:0;padding-left:18px;font-size:13px">${l.drilling.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`).join("")}</details>`:""}<div class="tot"><span>Total CAD</span><span>${money(e.totals.total)}</span></div></div>`}).join("");
 $("inv").innerHTML=`<thead><tr><th>File</th><th>What is wrong</th><th>Rejected by</th></tr></thead><tbody>`+D.invalid.map(i=>`<tr><td class="nw"><code>${esc(i.file.replace("examples/invalid/",""))}</code></td><td>${esc(i.why)}</td><td><span class="tag block">${esc(i.expect)}</span></td></tr>`).join("")+"</tbody>";
 
 /* yaml viewer */

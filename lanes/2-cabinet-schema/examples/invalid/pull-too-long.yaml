@@ -1,0 +1,9 @@
+# expect_error: drilling
+# A 256 mm pull on a 12 in (305 mm) drawer leaves no room at the ends; the shop would drill off the front.
+spec_version: "0.3.0"
+customer: { name: Test, channel: sms }
+job_type: new
+dimension_source: customer_tape
+installation: delivery
+items:
+  - { family: kitchen, sku: KIT-DB3, width: 12, height: 34.5, depth: 24, quantity: 1, material: melamine, finish_colour: white, door_style: slab, handle: bar_pull_steel, handle_size: cc_256mm, key_lock: none, countertop: none, stack_count: 1 }

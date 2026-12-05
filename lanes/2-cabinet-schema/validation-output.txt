@@ -1,37 +1,65 @@
 schema: catalog.schema.yaml is a valid JSON Schema 2020-12 document
-catalog: PASS (9 products, 7 services, 7 constraints)
+catalog: PASS (9 products, 7 services, 11 constraints)
 examples/1-kitchen-and-washroom.yaml: PASS
   - note: item 2 (KIT-DB3): gate: width 31.5 -> built at 30 with a 1.5 in filler
-    KIT-B1D     x2        578.60    1157.20  Kitchen base cabinet, slab doors, 33x34.5x24 in
+    KIT-B1D     x2        586.60    1173.20  Kitchen base cabinet, slab doors, 33x34.5x24 in
+                drill: 2 door(s), about 419 x 876 mm. Hinges: 2 cups per door, 35 mm wide x 13 mm deep, 4 mm from the hinge edge, centres 76 mm from top and bottom.
+                drill: Shelf pins: 5 mm holes, 10 mm deep, every 32 mm up both sides, rows 37 mm from the front and back.
+                drill: Handle: two 5 mm through-holes 160 mm apart on every front; vertical, hole line 51 mm in from the opening edge, top hole 64 mm below the top edge.
     CT-WLAM     x5.5       28.00     154.00  White laminate top (as in the room), 33 in x 2, lin ft
-    KIT-DB3     x1        734.80     734.80  Kitchen drawer base, 3 drawers, 30x34.5x24 in
+    TOP-UPR     x5.5      110.00     605.00  Matching upper on the wall above, 30 in tall, 33 in x 2, lin ft
+    KIT-DB3     x1        746.80     746.80  Kitchen drawer base, 3 drawers, 30x34.5x24 in
+                drill: 3 drawer front(s), about 762 x 292 mm.
+                drill: Handle: two 5 mm through-holes 160 mm apart on every front; horizontal pull, centred left-right and top-bottom.
     CT-WLAM     x2.63      28.00      73.64  White laminate top (as in the room), 31.5 in x 1, lin ft
     WSH-VAN     x1        853.80     853.80  Washroom vanity base, 36x33x21 in
+                drill: 2 door(s), about 457 x 838 mm. Hinges: 2 cups per door, 35 mm wide x 13 mm deep, 4 mm from the hinge edge, centres 76 mm from top and bottom.
+                drill: Shelf pins: 5 mm holes, 10 mm deep, every 32 mm up both sides, rows 37 mm from the front and back.
+                drill: Handle: two 5 mm through-holes 96 mm apart on every front; vertical, hole line 51 mm in from the opening edge, top hole 64 mm below the top edge.
     CT-WQTZ     x3.0       95.00     285.00  White quartz top, 36 in x 1, lin ft
     SVC-INST    x4        120.00     480.00  Delivery and installation
-    subtotal 3738.44  GST 186.92  total CAD 3925.36
+    subtotal 4371.44  GST 218.57  total CAD 4590.01
 examples/2-file-cabinet-repair.yaml: PASS
-  - note: repair 209.00 = 28% of a new RM-LAT2 (735.00); repair (threshold 50%)
+  - note: repair 245.00 = 33% of a new RM-LAT2 (735.00); repair (threshold 50%)
   - owner review: repair-or-replace from photos: owner confirms before sending (repair_policy)
   - owner review: dimensions not measured: quote marked 'subject to site measure'
     SVC-LOCK    x1         65.00      65.00  Replace or rekey lock cylinder, 2 keys
     SVC-SLIDE   x1         55.00      55.00  Replace drawer slides, per drawer
+    SVC-HANDLE  x2         18.00      36.00  Replace handle, per front
     SVC-CALL    x1         89.00      89.00  Service call-out (first 30 minutes)
-    subtotal 209.00  GST 10.45  total CAD 219.45
+    subtotal 245.00  GST 12.25  total CAD 257.25
 examples/3-storage-room.yaml: PASS
   - owner review: customer did not know: door_style (default used)
     STO-STK     x4        425.00    1700.00  Stackable storage unit, 1 door, 30x30x20 in
+                drill: 1 door(s), about 762 x 762 mm. Hinges: 2 cups per door, 35 mm wide x 13 mm deep, 4 mm from the hinge edge, centres 76 mm from top and bottom.
+                drill: Shelf pins: 5 mm holes, 10 mm deep, every 32 mm up both sides, rows 37 mm from the front and back.
+                drill: Handle: two 5 mm through-holes 128 mm apart on every front; vertical, hole line 51 mm in from the opening edge, top hole 64 mm below the top edge.
+                drill: Lock: one 19 mm bore in the top front, centred, 25 mm below the top edge, keyed alike across the order.
     HW-STACK    x2         40.00      80.00  Stacking kit for STO-STK, per joint
     STO-TALL    x1       1185.00    1185.00  Tall storage cabinet, 2 doors, adjustable shelves, 30x90x24 in
-    SVC-INST    x5        120.00     600.00  Delivery and installation
-    subtotal 3565.00  GST 178.25  total CAD 3743.25
+                drill: 2 door(s), about 381 x 2286 mm. Hinges: 4 cups per door, 35 mm wide x 13 mm deep, 4 mm from the hinge edge, centres 76 mm from top and bottom, the rest evenly between.
+                drill: Shelf pins: 5 mm holes, 10 mm deep, every 32 mm up both sides, rows 37 mm from the front and back.
+                drill: Handle: two 5 mm through-holes 128 mm apart on every front; vertical, hole line 51 mm in from the opening edge, centred 1000 mm above the floor.
+                drill: Lock: one 19 mm bore in the top front, centred, 25 mm below the top edge, keyed alike across the order.
+    RM-DRB      x2        788.00    1576.00  Drawer-base cabinet for a run under a top, 36x30x24 in
+                drill: 3 drawer front(s), about 914 x 254 mm.
+                drill: Handle: two 5 mm through-holes 192 mm apart on every front; horizontal, centred, hole line 38 mm below the top edge; 64 mm on the top front, so the lock sits above the pull.
+                drill: Lock: one 19 mm bore in the top front, centred, 25 mm below the top edge, keyed alike across the order.
+    CT-WLAM     x6.0       28.00     168.00  White laminate top (as in the room), 36 in x 2, lin ft
+    TOP-HUT     x6.0       75.00     450.00  Open shelf hutch on the top, 24 in tall, 2 shelves, 36 in x 2, lin ft
+    SVC-INST    x7        120.00     840.00  Delivery and installation
+    subtotal 5999.00  GST 299.95  total CAD 6298.95
 examples/invalid/glass-on-melamine.yaml: PASS (rejected as expected: constraint:glass-not-on-melamine)
   - constraint:glass-not-on-melamine: item 1 (STO-TALL): Glass-insert doors need a thermofoil or wood frame, not melamine.
+examples/invalid/knob-two-holes.yaml: PASS (rejected as expected: constraint:knob-one-hole)
+  - constraint:knob-one-hole: item 1 (STO-STK): A knob takes one hole. Pick 'one hole' for the hole spacing.
 examples/invalid/lock-on-kitchen-base.yaml: PASS (rejected as expected: option)
   - option: item 1 (KIT-B1D): key_lock=keyed not available on this product
   - constraint:lock-needs-lockable-product: item 1 (KIT-B1D): This cabinet does not take a key lock. Choose a lockable cabinet or no lock.
 examples/invalid/missing-depth.yaml: PASS (rejected as expected: schema)
   - schema: items/0: 'depth' is a required property
+examples/invalid/pull-too-long.yaml: PASS (rejected as expected: drilling)
+  - drilling: item 1 (KIT-DB3): a 256 mm handle does not fit a front 305 mm wide (25 mm clear at each end); choose a shorter handle
 examples/invalid/stack-too-high.yaml: PASS (rejected as expected: constraint:stack-needs-stackable-product)
   - constraint:stack-needs-stackable-product: item 1 (RM-LAT2): This cabinet cannot be stacked that high.
 examples/invalid/too-wide.yaml: PASS (rejected as expected: gate)

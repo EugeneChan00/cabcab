@@ -1,6 +1,7 @@
 # New kitchen base run plus a washroom vanity. Measured with a phone AR app.
 # One width (31.5 in) falls between sizes: the gate builds 30 in plus a 1.5 in filler.
-spec_version: "0.2.0"
+# The base cabinets get matching uppers above, and longer 160 mm pulls.
+spec_version: "0.3.0"
 customer:
   name: Sample Customer A
   channel: imessage
@@ -20,8 +21,11 @@ items:
     finish_colour: light_maple
     door_style: slab
     handle: bar_pull_steel
+    handle_size: cc_160mm
+    handle_position: standard
     key_lock: none
     countertop: white_laminate
+    top_cabinet: matching_upper
     stack_count: 1
   - family: kitchen
     sku: KIT-DB3
@@ -33,6 +37,8 @@ items:
     finish_colour: light_maple
     door_style: slab
     handle: bar_pull_steel
+    handle_size: cc_160mm
+    handle_position: standard
     key_lock: none
     countertop: white_laminate
     stack_count: 1
@@ -46,6 +52,7 @@ items:
     finish_colour: white
     door_style: shaker
     handle: bar_pull_black
+    handle_size: cc_96mm
     key_lock: none
     countertop: white_quartz
     stack_count: 1

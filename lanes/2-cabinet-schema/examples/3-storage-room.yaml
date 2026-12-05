@@ -1,7 +1,8 @@
 # Storage room: four stackable units, two high, one key for all; plus a tall cabinet.
 # The tall cabinet is 90 in: constraint tall-needs-install requires delivery_install,
-# which this spec has, so the quote is not held.
-spec_version: "0.2.0"
+# which this spec has, so the quote is not held. A drawer run with an open hutch
+# on top, like the one in the room, completes the room.
+spec_version: "0.3.0"
 customer:
   name: Sample Customer C
   channel: email
@@ -35,6 +36,22 @@ items:
     handle: bar_pull_steel
     key_lock: keyed_alike
     countertop: none
+    stack_count: 1
+  - family: room
+    sku: RM-DRB
+    width: 36
+    height: 30
+    depth: 24
+    quantity: 2
+    material: melamine
+    finish_colour: espresso
+    door_style: slab
+    handle: bar_pull_steel
+    handle_size: cc_192mm
+    handle_position: top_rail
+    key_lock: keyed_alike
+    countertop: white_laminate
+    top_cabinet: open_hutch
     stack_count: 1
 unknowns: [door_style]
 notes: "Customer said 'whatever matches the old ones' for door style; slab used."

@@ -363,7 +363,7 @@ products:
     stackable: true
     max_stack: 2
     base_price: 690
-    defaults: { material: melamine, finish_colour: espresso, door_style: slab, handle: bar_pull_steel, key_lock: keyed, countertop: none, top_cabinet: none, handle_size: cc_160mm, handle_position: top_rail, stack_count: 1, installation: delivery }
+    defaults: { material: melamine, finish_colour: espresso, door_style: slab, handle: bar_pull_steel, key_lock: keyed, countertop: none, top_cabinet: none, handle_size: cc_128mm, handle_position: top_rail, stack_count: 1, installation: delivery }
     allowed:
       material: [melamine, thermofoil, maple_plywood, oak_veneer]
       finish_colour: [white, light_maple, espresso, grey, natural_oak, custom_match]

@@ -190,6 +190,7 @@ def effect(price, base, p, item, width):
     }[t]
 
 
+HANDLE_HOLES = {"knob": "single_hole", "push_to_open": "no_holes"}
 CC_MM = {"cc_96mm": 96, "cc_128mm": 128, "cc_160mm": 160, "cc_192mm": 192, "cc_256mm": 256}
 
 
@@ -227,9 +228,15 @@ def drilling_plan(p, item, built, cat):
         plan.append(f"{n} drawer front(s), about {fw:.0f} x {fh:.0f} mm.")
         vertical, span = False, fw
     where = dr["placement"][pos][p["front_type"]]
+    where = where[0].lower() + where[1:]
+    if pos == "standard" and p["front_type"] == "door":
+        end = {"base": "top hole 64 mm below the top edge", "wall": "bottom hole 64 mm above the bottom edge",
+               "tall": "centred 1000 mm above the floor"}[p["mount"]]
+        where = f"vertical, hole line 51 mm in from the opening edge, {end}."
     if pos == "top_rail":
-        where = (f"horizontal, centred, hole line {dr['top_rail_from_top_with_lock'] if locked else dr['top_rail_from_top']}"
-                 " mm below the top edge" + (" (lowered so the lock sits above the pull)." if locked else "."))
+        where = (f"horizontal, centred, hole line {dr['top_rail_from_top']} mm below the top edge"
+                 + (f"; {dr['top_rail_from_top_with_lock']} mm on the top front, so the lock sits above the pull."
+                    if locked else "."))
     cc = CC_MM.get(hs)
     if hs == "single_hole":
         plan.append(f"Knob: one {dr['knob_hole']['diameter']} mm through-hole per front; {where}")
@@ -258,7 +265,8 @@ def check_spec(spec, cat):
         errs.append(("option", f"installation={inst} not offered"))
     order = {"installation": inst}
     cabinets = 0
-    for i, item in enumerate(spec["items"], 1):
+    for i, raw in enumerate(spec["items"], 1):
+        item = raw
         tag = f"item {i} ({item['sku']})"
         p = prods.get(item["sku"])
         if not p:
@@ -267,6 +275,8 @@ def check_spec(spec, cat):
         if p["family"] != item["family"]:
             errs.append(("sku", f"{tag}: family {item['family']} but SKU is {p['family']}"))
         item = {**{k: v for k, v in p["defaults"].items() if k not in ORDER_OPTIONS}, **item}
+        if "handle_size" not in raw:
+            item["handle_size"] = HANDLE_HOLES.get(item["handle"], item["handle_size"])
         g_errs, g_notes, built = gate(p, item, cat)
         p = with_fronts(p, built.get("width", item["width"]), cat)
         errs += [(k, f"{tag}: {m}") for k, m in g_errs]
